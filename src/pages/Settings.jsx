@@ -44,7 +44,9 @@ function Settings() {
     document.documentElement.dir = settings.dir;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-    } catch {}
+    } catch {
+      console.warn("Failed to save settings to localStorage.");
+    }
   }, [settings]);
   const handleReset = () => {
     setSettings({

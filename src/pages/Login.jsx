@@ -8,11 +8,13 @@ import {
   EyeOff,
   ShieldCheck,
 } from "lucide-react";
-import Axios from "../api/axios";
+// import Axios from "../api/axios";
+import {useAuth} from "../context/useAuth";
 import logo from "../assets/Logo.png";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -33,48 +35,24 @@ export default function Login() {
   };
 
   const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError("");
-    setLoading(true);
+  event.preventDefault();
+  setError("");
+  setLoading(true);
 
-    try {
-      const response = await Axios.post("/auth/login", formData);
-      const result = response.data;
-      const payload = result?.data ?? result;
-
-      const token =
-        payload?.token ??
-        payload?.accessToken ??
-        payload?.access_token;
-
-      const user = payload?.user ?? result?.user;
-      const role = user?.role ?? payload?.role;
-
-      if (!token) {
-        setError("Login response did not contain an access token.");
-        return;
-      }
-
-      if (!role || String(role).toLowerCase() !== "admin") {
-        setError("This account does not have Admin access.");
-        return;
-      }
-
-      localStorage.setItem("token", token);
-      localStorage.removeItem("accessToken");
-      localStorage.setItem("user", JSON.stringify(user));
-
-      navigate("/dashboard", { replace: true });
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          err.response?.data?.error ||
-          "Login failed. Please check your email and password."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    await login(formData);
+    navigate("/dashboard", { replace: true });
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+        err.response?.data?.error ||
+        err.message ||
+        "Login failed. Please check your email and password."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-8 sm:px-6">
