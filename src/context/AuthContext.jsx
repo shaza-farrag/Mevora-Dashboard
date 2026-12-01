@@ -1,10 +1,4 @@
-
-import {
-  createContext,
-  useEffect,
-  useState,
-} from "react";
-
+import { createContext, useEffect, useState } from "react";
 import {
   login as loginApi,
   logout as logoutApi,
@@ -13,6 +7,25 @@ import {
 
 export const AuthContext = createContext(null);
 
+function getPayload(response) {
+  return response?.data ?? response;
+}
+
+function getUser(payload) {
+  return payload?.user ?? payload?.data?.user ?? null;
+}
+
+function getToken(payload) {
+  return (
+    payload?.token ??
+    payload?.accessToken ??
+    payload?.access_token ??
+    payload?.data?.token ??
+    payload?.data?.accessToken ??
+    payload?.data?.access_token
+  );
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,23 +33,32 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let cancelled = false;
 
-    const checkAuth = async () => {
+    async function checkAuth() {
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        if (!cancelled) setLoading(false);
+        return;
+      }
+
       try {
-        const data = await getCurrentUser();
+        const response = await getCurrentUser();
+        const payload = getPayload(response);
+        const currentUser = getUser(payload);
 
         if (!cancelled) {
-          setUser(data.user);
+          setUser(currentUser);
         }
       } catch {
         if (!cancelled) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
           setUser(null);
         }
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        if (!cancelled) setLoading(false);
       }
-    };
+    }
 
     checkAuth();
 
@@ -46,21 +68,39 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (credentials) => {
-    const data = await loginApi(credentials);
+    const response = await loginApi(credentials);
+    const payload = getPayload(response);
 
-    if (!data.success || !data.user) {
-      throw new Error("Login failed");
+    const token = getToken(payload);
+    const loggedInUser = getUser(payload);
+
+    if (!token) {
+      throw new Error("Login response did not contain an access token.");
     }
 
-    setUser(data.user);
+    if (!loggedInUser) {
+      throw new Error("Login response did not contain user information.");
+    }
 
-    return data.user;
+    if (String(loggedInUser.role ?? "").toLowerCase() !== "admin") {
+      throw new Error("This account does not have Admin access.");
+    }
+
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(loggedInUser));
+
+    setUser(loggedInUser);
+
+    return loggedInUser;
   };
 
   const logout = async () => {
     try {
       await logoutApi();
     } finally {
+      localStorage.removeItem("token");
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("user");
       setUser(null);
     }
   };
@@ -69,7 +109,7 @@ export function AuthProvider({ children }) {
     user,
     loading,
     isAuthenticated: Boolean(user),
-    isAdmin: user?.role?.toLowerCase() === "admin",
+    isAdmin: String(user?.role ?? "").toLowerCase() === "admin",
     login,
     logout,
   };
