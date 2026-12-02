@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { getProducts } from "@/api/productsApi";
 import Search from "@/components/Search";
@@ -10,42 +9,29 @@ function Products() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    let ignore = false;
-
-    async function fetchProducts() {
-      try {
-        const data = await getProducts();
-
-        if (!ignore) {
-          setProducts(data.products);
-        }
-      } catch (err) {
-        if (!ignore) {
-          console.error("Failed to fetch products:", err);
-        }
-      } finally {
-        if (!ignore) {
-          setIsLoading(false);
-        }
-      }
+  async function fetchProducts() {
+    try {
+      const data = await getProducts();
+      setProducts(data.products);
+    } catch (err) {
+      console.error("Failed to fetch products:", err);
+    } finally {
+      setIsLoading(false);
     }
+  }
 
+  useEffect(() => {
     fetchProducts();
-
-    return () => {
-      ignore = true;
-    };
   }, []);
 
-  const stats = useMemo(() => {
-    const featured = products.filter(
-      (product) => product.featured
-    ).length;
+  async function refreshProducts() {
+    setIsLoading(true);
+    await fetchProducts();
+  }
 
-    const outOfStock = products.filter(
-      (product) => product.stock === 0
-    ).length;
+  const stats = useMemo(() => {
+    const featured = products.filter((product) => product.featured).length;
+    const outOfStock = products.filter((product) => product.stock === 0).length;
 
     return {
       total: products.length,
@@ -74,7 +60,7 @@ function Products() {
 
       <Search setProducts={setProducts} />
 
-      <ProductsList products={products} />
+      <ProductsList products={products} onDeleted={refreshProducts} />
     </div>
   );
 }
