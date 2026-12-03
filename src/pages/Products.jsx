@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { getProducts } from "@/api/productsApi";
 import Search from "@/components/Search";
@@ -29,9 +30,24 @@ function Products() {
     await fetchProducts();
   }
 
+  // Update product in the current list after Quick Edit
+  function handleProductUpdated(updatedProduct) {
+    if (!updatedProduct) return;
+
+    setProducts((prev) =>
+      prev.map((product) =>
+        product._id === (updatedProduct._id || updatedProduct.id)
+          ? { ...product, ...updatedProduct }
+          : product
+      )
+    );
+  }
+
   const stats = useMemo(() => {
     const featured = products.filter((product) => product.featured).length;
-    const outOfStock = products.filter((product) => product.stock === 0).length;
+    const outOfStock = products.filter(
+      (product) => product.stock === 0
+    ).length;
 
     return {
       total: products.length,
@@ -60,7 +76,11 @@ function Products() {
 
       <Search setProducts={setProducts} />
 
-      <ProductsList products={products} onDeleted={refreshProducts} />
+      <ProductsList
+        products={products}
+        onDeleted={refreshProducts}
+        onUpdated={handleProductUpdated}
+      />
     </div>
   );
 }

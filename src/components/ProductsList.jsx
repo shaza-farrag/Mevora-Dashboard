@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
@@ -9,6 +10,7 @@ import {
   faStar,
   faTrash,
 } from "@fortawesome/free-solid-svg-icons";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,24 +21,33 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+
 import { deleteProduct } from "@/api/productsApi";
 import Swiper from "./Swiper";
+import QuickEdit from "@/components/QuickEdit";
 
-export default function ProductsList({ products, onDeleted }) {
+export default function ProductsList({
+  products,
+  onDeleted,
+  onUpdated,
+}) {
   const [selected, setSelected] = useState(null);
+  const [quickEditProduct, setQuickEditProduct] = useState(null);
   const [isPending, setIsPending] = useState(false);
 
   async function deleteItem(id) {
     setIsPending(true);
+
     try {
       const data = await deleteProduct(id);
+
       if (data.success) {
-        setSelected(null); 
+        setSelected(null);
 
         try {
-          await onDeleted?.(); 
+          await onDeleted?.();
         } catch (err) {
-          console.log(err); 
+          console.log(err);
         }
 
         toast.success(data.message, {
@@ -64,21 +75,27 @@ export default function ProductsList({ products, onDeleted }) {
       }
     } catch (err) {
       console.log(err);
-      toast.error(err.response?.data?.message || "Something went wrong");
+      toast.error(
+        err.response?.data?.message || "Something went wrong"
+      );
     } finally {
       setIsPending(false);
     }
   }
 
+  function handleQuickEditSuccess(updatedProduct) {
+    onUpdated?.(updatedProduct);
+  }
+
   return (
     <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-6 p-4 bg-[#F1F5F9] dark:bg-transparent">
+      <div className="grid grid-cols-1 gap-x-10 gap-y-6 bg-[#F1F5F9] p-4 dark:bg-transparent md:grid-cols-2 xl:grid-cols-3">
         {products?.map((product) => (
           <div
             key={product._id}
-            className="group flex flex-col  bg-white/80 rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg transition overflow-hidden dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:shadow-none"
+            className="group flex flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white/80 shadow-sm transition hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 dark:hover:shadow-none"
           >
-            <div className="relative h-64 bg-slate-100 rounded-t-3xl dark:bg-slate-800">
+            <div className="relative h-64 rounded-t-3xl bg-slate-100 dark:bg-slate-800">
               <Swiper images={product.images} name={product.name} />
 
               {product.featured && (
@@ -89,10 +106,10 @@ export default function ProductsList({ products, onDeleted }) {
               )}
 
               <span
-                className={`absolute z-3 bottom-4 right-4 rounded-full shadow text-sm font-bold py-1.5 px-3 ${
+                className={`absolute bottom-4 right-4 z-10 rounded-full px-3 py-1.5 text-sm font-bold shadow ${
                   product.stock === 0
-                    ? "bg-rose-100/90 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300 dark:border dark:border-rose-500/30"
-                    : "bg-emerald-100/90 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border dark:border-emerald-500/30"
+                    ? "bg-rose-100/90 text-rose-600 dark:border dark:border-rose-500/30 dark:bg-rose-500/20 dark:text-rose-300"
+                    : "bg-emerald-100/90 text-emerald-700 dark:border dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-300"
                 }`}
               >
                 {product.stock === 0
@@ -101,8 +118,8 @@ export default function ProductsList({ products, onDeleted }) {
               </span>
             </div>
 
-            <div className="flex flex-col flex-1 p-5 gap-2">
-              <h3 className="text-slate-900 font-bold text-lg dark:text-white">
+            <div className="flex flex-1 flex-col gap-2 p-5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                 {product.name}
               </h3>
 
@@ -112,25 +129,26 @@ export default function ProductsList({ products, onDeleted }) {
                   .join(" · ")}
               </p>
 
-              <p className="text-sm my-2 text-slate-500 line-clamp-2 dark:text-slate-400">
+              <p className="my-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">
                 {product.shortDescription}
               </p>
 
-              <div className="flex flex-wrap items-baseline gap-3 mt-2">
-                <span className="text-3xl text-slate-900 font-black dark:text-white">
+              <div className="mt-2 flex flex-wrap items-baseline gap-3">
+                <span className="text-3xl font-black text-slate-900 dark:text-white">
                   ${product.price}
                 </span>
+
                 <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
                   -${product.discountPrice} off
                 </span>
               </div>
 
               {product.tags?.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="mb-4 flex flex-wrap gap-2">
                   {product.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="bg-slate-100 text-slate-500 text-xs px-3 py-1 rounded-full dark:border dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                      className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 dark:border dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
                     >
                       {tag}
                     </span>
@@ -138,35 +156,40 @@ export default function ProductsList({ products, onDeleted }) {
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-2 mt-auto pt-4 justify-between border-t border-slate-100 dark:border-slate-800">
+              <div className="mt-auto flex flex-wrap justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                {/* View */}
                 <Link
                   to={`/products/${product._id}`}
-                  className="p-2 text-sm text-slate-600 bg-slate-50 font-semibold rounded-xl border border-slate-200 hover:bg-cyan-50 hover:border-cyan-200 transition hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-cyan-500/40 dark:hover:text-cyan-300"
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-sm font-semibold text-slate-600 transition hover:border-cyan-200 hover:bg-cyan-50 hover:text-cyan-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-cyan-500/40 dark:hover:text-cyan-300"
                 >
                   <FontAwesomeIcon icon={faEye} className="pr-1" />
                   View
                 </Link>
 
-                <button
-                  type="button"
-                  className="p-2 text-sm text-slate-600 bg-slate-50 font-semibold rounded-xl border border-slate-200 transition hover:bg-violet-50 hover:border-violet-200 hover:text-violet-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-violet-500/40 dark:hover:text-violet-300"
+                {/* Edit Page */}
+                <Link
+                  to={`/products/edit/${product._id}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-sm font-semibold text-slate-600 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-violet-500/40 dark:hover:text-violet-300"
                 >
                   <FontAwesomeIcon icon={faEdit} className="pr-1" />
                   Edit
-                </button>
+                </Link>
 
+                {/* Quick Edit Popup */}
                 <button
                   type="button"
-                  className="p-2 text-sm text-slate-600 bg-slate-50 font-semibold rounded-xl border border-slate-200 transition hover:bg-amber-50 hover:border-amber-200 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-amber-500/40 dark:hover:text-amber-300"
+                  onClick={() => setQuickEditProduct(product)}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-sm font-semibold text-slate-600 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-amber-500/40 dark:hover:text-amber-300"
                 >
                   <FontAwesomeIcon icon={faSliders} className="pr-1" />
                   Quick Edit
                 </button>
 
+                {/* Delete */}
                 <button
                   type="button"
                   onClick={() => setSelected(product)}
-                  className="cursor-pointer p-2 text-sm text-rose-600 bg-rose-50 font-semibold rounded-xl border border-rose-200 transition hover:bg-rose-100  dark:border-rose-500/20 dark:bg-rose-500/5 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                  className="cursor-pointer rounded-xl border border-rose-200 bg-rose-50 p-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-100 dark:border-rose-500/20 dark:bg-rose-500/5 dark:text-rose-400 dark:hover:bg-rose-500/10"
                 >
                   <FontAwesomeIcon icon={faTrash} className="pr-1" />
                   Delete
@@ -177,16 +200,31 @@ export default function ProductsList({ products, onDeleted }) {
         ))}
       </div>
 
+      {/* Quick Edit Popup */}
+      <QuickEdit
+        product={quickEditProduct}
+        isOpen={!!quickEditProduct}
+        onClose={() => setQuickEditProduct(null)}
+        onSuccess={handleQuickEditSuccess}
+      />
+
+      {/* Delete Confirmation */}
       <AlertDialog
         open={!!selected}
-        onOpenChange={(open) => !open && !isPending && setSelected(null)}
+        onOpenChange={(open) =>
+          !open && !isPending && setSelected(null)
+        }
       >
         <AlertDialogContent>
           <AlertDialogHeader className="!flex !flex-col !items-center !text-center">
             <div className="flex size-14 items-center justify-center rounded-full bg-rose-100 text-rose-600">
               <FontAwesomeIcon icon={faTrash} className="text-xl" />
             </div>
-            <AlertDialogTitle className="w-full text-center">Delete Product?</AlertDialogTitle>
+
+            <AlertDialogTitle className="w-full text-center">
+              Delete Product?
+            </AlertDialogTitle>
+
             <AlertDialogDescription className="w-full text-center">
               Delete <strong>{selected?.name}</strong> from your products?
             </AlertDialogDescription>
@@ -196,13 +234,16 @@ export default function ProductsList({ products, onDeleted }) {
             <AlertDialogCancel
               disabled={isPending}
               className="cursor-pointer disabled:cursor-not-allowed"
-            >Cancel</AlertDialogCancel>
+            >
+              Cancel
+            </AlertDialogCancel>
+
             <AlertDialogAction
               disabled={isPending}
               className="cursor-pointer bg-red-600 text-white hover:bg-red-700 disabled:cursor-not-allowed"
               onClick={(e) => {
                 e.preventDefault();
-                deleteItem(selected._id);
+                if (selected) deleteItem(selected._id);
               }}
             >
               {isPending ? "Deleting..." : "Delete"}

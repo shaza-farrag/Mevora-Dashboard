@@ -29,8 +29,8 @@ const DEFAULT_CATEGORIES = [
 
 function EditProductSkeleton() {
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-100 p-4 sm:p-6 lg:p-8 animate-pulse">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <div className="space-y-6 bg-[#F1F5F9] p-4 dark:bg-transparent animate-pulse">
+      <div className="space-y-6">
         <div className="rounded-2xl bg-[#0E1629] border border-slate-800/80 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-3">
             <div className="h-8 w-36 bg-slate-800 rounded-full" />
@@ -40,8 +40,8 @@ function EditProductSkeleton() {
           <div className="h-16 w-48 bg-slate-800/80 rounded-xl" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 rounded-2xl bg-[#0E1629] border border-slate-800/80 p-6 space-y-4">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_1fr]">
+          <div className="min-w-0 rounded-3xl bg-[#0E1629] border border-slate-800/80 p-6 space-y-4">
             <div className="h-6 w-40 bg-slate-800 rounded" />
             <div className="grid grid-cols-2 gap-3">
               <div className="aspect-square bg-slate-800 rounded-xl" />
@@ -50,7 +50,7 @@ function EditProductSkeleton() {
             <div className="h-36 bg-slate-800/60 rounded-xl border border-dashed border-slate-700" />
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl bg-[#0E1629] border border-slate-800/80 p-6 space-y-4">
+          <div className="min-w-0 rounded-3xl bg-[#0E1629] border border-slate-800/80 p-6 space-y-4">
             {[...Array(5)].map((_, idx) => (
               <div key={idx} className="space-y-2">
                 <div className="h-3 w-28 bg-slate-800 rounded" />
@@ -327,8 +327,8 @@ export default function EditProduct() {
 
   if (fetchError) {
     return (
-      <div className="min-h-screen bg-[#020617] text-slate-100 p-6 flex items-center justify-center">
-        <div className="max-w-md w-full rounded-2xl bg-[#0E1629] border border-red-500/30 p-8 text-center shadow-xl">
+      <div className="flex min-h-64 items-center justify-center bg-[#F1F5F9] p-4 dark:bg-transparent">
+        <div className="w-full max-w-md rounded-3xl bg-[#0E1629] border border-red-500/30 p-8 text-center shadow-xl">
           <div className="w-14 h-14 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-4">
             <AlertCircle className="w-7 h-7" />
           </div>
@@ -360,10 +360,10 @@ export default function EditProduct() {
   const totalImagesCount = existingImages.length + newImages.length;
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-100 p-4 sm:p-6 lg:p-8">
-      <div className="max-w-6xl mx-auto space-y-6">
+    <div className="space-y-6 bg-[#F1F5F9] p-4 dark:bg-transparent">
+      <div className="space-y-6">
         {/* Top Hero Header */}
-        <div className="rounded-2xl bg-gradient-to-r from-[#0E1629] via-[#0E1629] to-[#111C35] border border-slate-800/90 p-5 sm:p-6 shadow-xl">
+        <div className="rounded-3xl bg-gradient-to-r from-slate-950 to-slate-800 px-6 py-6 text-white shadow-lg sm:px-8 sm:py-8 dark:border dark:border-slate-800">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-3">
               <button
@@ -407,10 +407,10 @@ export default function EditProduct() {
         {/* Main 2-Column Form */}
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          className="grid grid-cols-1 gap-6 items-start lg:grid-cols-[1.15fr_1fr]"
         >
           {/* Left Column: Product Gallery */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#0E1629] border border-slate-800/90 p-5 sm:p-6 shadow-xl space-y-5">
+          <div className="min-w-0 rounded-3xl bg-[#0E1629] border border-slate-800/90 p-5 sm:p-6 shadow-xl space-y-5">
             <div className="flex items-start gap-3">
               <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-[#22D3EE]">
                 <ImagePlus className="w-5 h-5" />
@@ -433,7 +433,7 @@ export default function EditProduct() {
                     key={img._key}
                     className="group relative rounded-xl overflow-hidden bg-[#020617] border border-slate-800"
                   >
-                    <div className="aspect-square w-full overflow-hidden">
+                    <div className="h-[300px] w-full overflow-hidden sm:h-[420px]">
                       <img
                         src={img.url}
                         alt={`Product ${idx + 1}`}
@@ -538,7 +538,7 @@ export default function EditProduct() {
           </div>
 
           {/* Right Column: Product Details Form */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#0E1629] border border-slate-800/90 p-5 sm:p-6 shadow-xl space-y-5">
+          <div className="min-w-0 rounded-3xl bg-[#0E1629] border border-slate-800/90 p-5 sm:p-6 shadow-xl space-y-5">
             {/* Product Name */}
             <div>
               <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
