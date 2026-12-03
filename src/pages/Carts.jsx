@@ -344,7 +344,7 @@ function Carts() {
                 placeholder="Search carts..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 sm:w-64"
+                className="w-full rounded-lg border border-gray-200 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-cyan-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-500 sm:w-64"
               />
             </div>
 
@@ -352,7 +352,7 @@ function Carts() {
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
+              className="rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-cyan-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
             >
               <option value="All">All Status</option>
               <option value="Active">Active</option>
@@ -385,13 +385,13 @@ function Carts() {
                   key={cart.id}
                   className="transition hover:bg-gray-50 dark:hover:bg-gray-800/60"
                 >
-                  <td className="whitespace-nowrap px-6 py-4 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                  <td className="whitespace-nowrap px-6 py-4 text-sm font-semibold text-cyan-600 dark:text-cyan-400">
                     {cart.id}
                   </td>
 
                   <td className="whitespace-nowrap px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-50 text-sm font-semibold text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
                         {cart.initials}
                       </div>
 
@@ -426,7 +426,7 @@ function Carts() {
                           ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
                           : cart.status === "Abandoned"
                             ? "bg-orange-50 text-orange-700 dark:bg-orange-500/10 dark:text-orange-400"
-                            : "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400"
+                            : "bg-cyan-50 text-cyan-700 dark:bg-cyan-500/10 dark:text-cyan-400"
                       }`}
                     >
                       {cart.status}
@@ -439,7 +439,7 @@ function Carts() {
                       <button
                         onClick={() => setSelectedCart(cart)}
                         title="View Cart"
-                        className="rounded-lg p-2 text-gray-500 transition hover:bg-blue-50 hover:text-blue-600 dark:text-gray-400 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+                        className="rounded-lg p-2 text-gray-500 transition hover:bg-cyan-50 hover:text-cyan-600 dark:text-gray-400 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-400"
                       >
                         <Eye size={17} />
                       </button>
@@ -493,7 +493,7 @@ function Carts() {
               <ChevronLeft size={17} />
             </button>
 
-            <button className="rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white">
+            <button className="rounded-lg bg-cyan-500 px-3.5 py-2 text-sm font-semibold text-white">
               1
             </button>
 
@@ -583,7 +583,7 @@ function Carts() {
 
             <button
               onClick={() => setSelectedCart(null)}
-              className="mt-6 w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+              className="mt-6 w-full rounded-lg bg-cyan-500 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600"
             >
               Close
             </button>

@@ -266,7 +266,7 @@ function AddProduct() {
   // -------------------- Styles --------------------
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-white";
 
   const labelClass =
     "mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-200";
@@ -281,7 +281,7 @@ function AddProduct() {
         <div>
           <Link
             to="/products"
-            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-blue-600 dark:text-slate-400"
+            className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-cyan-600 dark:text-slate-400"
           >
             <ArrowLeft size={16} />
             Back to Products
@@ -310,7 +310,7 @@ function AddProduct() {
             type="submit"
             form="add-product-form"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-600/20 transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? (
               <>
@@ -341,7 +341,7 @@ function AddProduct() {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-blue-50 p-3 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+              <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
                 <Package size={21} />
               </div>
 
@@ -443,7 +443,7 @@ function AddProduct() {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-6 flex items-center gap-3">
-              <div className="rounded-xl bg-blue-50 p-3 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+              <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
                 <DollarSign size={21} />
               </div>
 
@@ -543,7 +543,7 @@ function AddProduct() {
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-5 flex items-center gap-3">
-              <div className="rounded-xl bg-blue-50 p-3 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
+              <div className="rounded-xl bg-cyan-50 p-3 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
                 <ImagePlus size={21} />
               </div>
 
@@ -567,7 +567,7 @@ function AddProduct() {
                 />
               ) : (
                 <>
-                  <div className="mb-3 rounded-full bg-white p-4 text-blue-600 shadow-sm dark:bg-slate-800">
+                  <div className="mb-3 rounded-full bg-white p-4 text-cyan-600 shadow-sm dark:bg-slate-800">
                     <ImagePlus size={28} />
                   </div>
 
@@ -617,8 +617,8 @@ function AddProduct() {
 
           {/* Tips */}
 
-          <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5 dark:border-blue-500/20 dark:bg-blue-500/5">
-            <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300">
+          <section className="rounded-2xl border border-cyan-100 bg-cyan-50/70 p-5 dark:border-cyan-500/20 dark:bg-cyan-500/5">
+            <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-300">
               <FileText size={18} />
               <h3 className="text-sm font-bold">Product Tips</h3>
             </div>
@@ -637,7 +637,7 @@ function AddProduct() {
             type="submit"
             form="add-product-form"
             disabled={isSubmitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? (
               <>
